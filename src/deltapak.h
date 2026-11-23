@@ -29,7 +29,7 @@ typedef struct rtdecode {
     uint16 data;
     uint8 decodetype;
     uint8 packmethod;
-    uint16 padfuck;
+    uint16 pad;
 } RTDECODE;
 
 typedef struct packnode {
@@ -134,7 +134,7 @@ void handle_lara_chatting(sint16 *_ranges);
 void handle_actor_chatting(sint32 speechslot, sint32 node, sint32 slot, sint32 objslot, sint16 *_ranges);
 void trigger_item_in_room(sint32 room_number, sint32 object_number);
 void untrigger_item_in_room(sint32 room_number, sint32 object_number);
-ITEM_INFO *find_a_fucking_item(sint32 object_number);
+ITEM_INFO *find_an_item(sint32 object_number);
 void *cutseq_malloc(sint32 size);
 void InitPackNodes(NODELOADHEADER *lnode, PACKNODE *pnode, char *packed, sint32 numnodes);
 void finish_cutseq();

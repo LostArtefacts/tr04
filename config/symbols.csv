@@ -604,7 +604,7 @@ address,size,name,symbol
 0x0043b730,44,SaveGame,_SaveGame
 0x0043b760,589,S_CallInventory2,_S_CallInventory2
 0x0043b9b0,638,init_new_inventry,_init_new_inventry
-0x0043bc30,334,do_debounced_joystick_poo,_do_debounced_joystick_poo
+0x0043bc30,334,do_debounced_joystick,_do_debounced_joystick
 0x0043bd80,393,DrawThreeDeeObject2D,_DrawThreeDeeObject2D
 0x0043bf10,1252,DrawInventoryItemMe,_DrawInventoryItemMe
 0x0043c400,5,go_and_load_game,_go_and_load_game
@@ -649,7 +649,7 @@ address,size,name,symbol
 0x0043e720,17,combine_PickupItem3,_combine_PickupItem3
 0x0043e740,17,combine_PickupItem4,_combine_PickupItem4
 0x0043e760,8,combine_ClockWorkBeetle,_combine_ClockWorkBeetle
-0x0043e770,181,do_special_waterskin_combine_bullshit,_do_special_waterskin_combine_bullshit
+0x0043e770,181,do_special_waterskin_combine,_do_special_waterskin_combine
 0x0043e830,47,setup_objectlist_startposition,_setup_objectlist_startposition
 0x0043e860,61,setup_objectlist_startposition2,_setup_objectlist_startposition2
 0x0043e8a0,725,use_current_item,_use_current_item
@@ -1119,7 +1119,7 @@ address,size,name,symbol
 0x0046d270,213,handle_actor_chatting,_handle_actor_chatting
 0x0046d350,121,trigger_item_in_room,_trigger_item_in_room
 0x0046d3d0,113,untrigger_item_in_room,_untrigger_item_in_room
-0x0046d450,46,find_a_fucking_item,_find_a_fucking_item
+0x0046d450,46,find_an_item,_find_an_item
 0x0046d480,44,special2_end,_special2_end
 0x0046d4b0,20,special2_init,_special2_init
 0x0046d4d0,50,special3_end,_special3_end
@@ -3345,7 +3345,7 @@ address,size,name,symbol
 0x007fea40,2,combine_ring_fade_dir,_combine_ring_fade_dir
 0x007fea42,1,ammo_active,_ammo_active
 0x007fea43,,select_debounce,_select_debounce
-0x007fea44,1,use_the_bitch,_use_the_bitch
+0x007fea44,1,use_selected_item,_use_selected_item
 0x007fea45,,go_up,_go_up
 0x007fea46,2,normal_ring_fade_dir,_normal_ring_fade_dir
 0x007fea48,2,ammo_selector_fade_dir,_ammo_selector_fade_dir

@@ -80,7 +80,7 @@ sint32 S_CallInventory2(void)
         if (MainThread.ended)
             return MainThread.ended;
         S_DisplayMonoScreen();
-        do_debounced_joystick_poo();
+        do_debounced_joystick();
         if (!examine_mode) {
             draw_current_object_list(RING_INVENTORY);
             handle_inventry_menu();
@@ -91,7 +91,7 @@ sint32 S_CallInventory2(void)
             draw_compass();
         } else
             do_examine_mode();
-        if (use_the_bitch && !input)
+        if (use_selected_item && !input)
             val = 1;
         S_OutputPolyList();
         camera.number_frames = S_DumpScreen();
@@ -126,7 +126,7 @@ sint32 S_CallInventory2(void)
     InitialisePickUpDisplay();
     GLOBAL_lastinvitem = rings[RING_INVENTORY]->current_object_list[rings[RING_INVENTORY]->curobjinlist].invitem;
     update_laras_weapons_status();
-    if (use_the_bitch)
+    if (use_selected_item)
         use_current_item();
     FreeMonoScreen();
     InventoryActive = 0;
@@ -159,7 +159,7 @@ void init_new_inventry(void)
     left_repeat = 0;
     right_repeat = 0;
     loading_or_saving = 0;
-    use_the_bitch = 0;
+    use_selected_item = 0;
     if (lara.num_shotgun_ammo1 != -1)
         AmountShotGunAmmo1 = lara.num_shotgun_ammo1 / 6;
     else
@@ -215,7 +215,7 @@ void init_new_inventry(void)
     handle_object_changeover(RING_INVENTORY);
 }
 
-void do_debounced_joystick_poo(void)
+void do_debounced_joystick(void)
 {
     go_left = 0;
     go_right = 0;
@@ -917,7 +917,7 @@ void handle_inventry_menu(void)
             inv_item = rings[RING_INVENTORY]->current_object_list[rings[RING_INVENTORY]->curobjinlist].invitem;
             ammo_item = rings[RING_AMMO]->current_object_list[rings[RING_AMMO]->curobjinlist].invitem;
             if (inv_item >= INV_WATERSKIN1_EMPTY_ITEM && inv_item <= INV_WATERSKIN1_3_ITEM && ammo_item >= INV_WATERSKIN2_EMPTY_ITEM && ammo_item <= INV_WATERSKIN2_5_ITEM) {
-                if (do_special_waterskin_combine_bullshit(0)) {
+                if (do_special_waterskin_combine(0)) {
                     combine_type_flag = 2;
                     combine_ring_fade_dir = 2;
                 } else {
@@ -925,7 +925,7 @@ void handle_inventry_menu(void)
                     combine_ring_fade_dir = 2;
                 }
             } else if (ammo_item >= INV_WATERSKIN1_EMPTY_ITEM && ammo_item <= INV_WATERSKIN1_3_ITEM && inv_item >= INV_WATERSKIN2_EMPTY_ITEM && inv_item <= INV_WATERSKIN2_5_ITEM) {
-                if (do_special_waterskin_combine_bullshit(1)) {
+                if (do_special_waterskin_combine(1)) {
                     combine_type_flag = 2;
                     combine_ring_fade_dir = 2;
                     SoundEffect(SFX_MENU_COMBINE, 0, SFX_ALWAYS);
@@ -1092,7 +1092,7 @@ void handle_inventry_menu(void)
                 normal_ring_fade_dir = 2;
             } else if (type == 5 || type == 1) {
                 menu_active = 0;
-                use_the_bitch = 1;
+                use_selected_item = 1;
             }
         }
         if (go_deselect) {
@@ -1214,7 +1214,7 @@ void draw_ammo_selector(void)
     sint32 xpos;
     sint32 i;
     sint16 yrot;
-    char cunter[256];
+    char ammo_text[256];
 
     if (!ammo_selector_flag)
         return;
@@ -1232,11 +1232,11 @@ void draw_ammo_selector(void)
         yrot = ammo_object_list[i].yrot;
         if (i == *current_ammo_type) {
             if (ammo_object_list[i].amount == -1)
-                sprintf(cunter, SCRIPT_TEXT(TXT_Unlimited_s), SCRIPT_TEXT(inventry_objects_list[ammo_object_list[i].invitem].objname));
+                sprintf(ammo_text, SCRIPT_TEXT(TXT_Unlimited_s), SCRIPT_TEXT(inventry_objects_list[ammo_object_list[i].invitem].objname));
             else
-                sprintf(cunter, "%d x %s", ammo_object_list[i].amount, SCRIPT_TEXT(inventry_objects_list[ammo_object_list[i].invitem].objname));
+                sprintf(ammo_text, "%d x %s", ammo_object_list[i].amount, SCRIPT_TEXT(inventry_objects_list[ammo_object_list[i].invitem].objname));
             if (ammo_selector_fade_val)
-                PrintString((uint16)phd_centerx, (uint16)(font_height + phd_centery + 2 * font_height - 9), 8, cunter, FF_CENTER);
+                PrintString((uint16)phd_centerx, (uint16)(font_height + phd_centery + 2 * font_height - 9), 8, ammo_text, FF_CENTER);
         }
         if (i == *current_ammo_type)
             DrawThreeDeeObject2D((sint32)(64.0F * ((float)phd_centerx * (1.0F / 256.0F)) + inventry_xpos + xpos), (sint32)(190.0F * ((float)phd_centery * (1.0F / 120.0F)) + inventry_ypos), ammo_object_list[i].invitem, ammo_selector_fade_val, 0, yrot, 0, 0, 0);
@@ -1246,11 +1246,11 @@ void draw_ammo_selector(void)
     }
 }
 
-void spinback(uint16 *cock)
+void spinback(uint16 *angle)
 {
     uint16 val, val2;
 
-    val = *cock;
+    val = *angle;
     if (val) {
         if (val > 32768) {
             val2 = -val;
@@ -1271,7 +1271,7 @@ void spinback(uint16 *cock)
             if (val > 32768)
                 val = 0;
         }
-        *cock = val;
+        *angle = val;
     }
 }
 
@@ -1541,7 +1541,7 @@ void combine_ClockWorkBeetle(sint32 flag)
     lara.mechanical_scarab = 1;
 }
 
-sint32 do_special_waterskin_combine_bullshit(sint32 flag)
+sint32 do_special_waterskin_combine(sint32 flag)
 {
     sint32 n;
     sint32 small_liters, big_liters, small_capacity, big_capacity;
@@ -1876,13 +1876,13 @@ void draw_compass(void)
 void do_examine_mode(void)
 {
     INVOBJ *objme;
-    static sint32 WANK_RULES_YPOS;
-    static sint32 WANK_SCROL_YPOS;
+    static sint32 EXAMINE_RULES_YPOS;
+    static sint32 EXAMINE_SCROLL_YPOS;
     sint32 saved_scale;
     sint16 invitem;
 
-    WANK_RULES_YPOS = font_height;
-    WANK_SCROL_YPOS = font_height * 5;
+    EXAMINE_RULES_YPOS = font_height;
+    EXAMINE_SCROLL_YPOS = font_height * 5;
     examine_mode += 8;
     if (examine_mode > 128)
         examine_mode = 128;
@@ -1898,14 +1898,14 @@ void do_examine_mode(void)
         objme->scale1 = 300;
         DrawThreeDeeObject2D((sint32)(256.0F * ((float)phd_centerx * (1.0F / 256.0F)) + inventry_xpos), (sint32)(256.0F * ((float)phd_centery * (1.0F / 120.0F)) + inventry_ypos) / 2, INV_EXAMINE2_ITEM, examine_mode, 0, 0, 0, 0, 0);
         objme->scale1 = saved_scale;
-        PrintString((uint16)phd_centerx, (uint16)WANK_RULES_YPOS, 5, SCRIPT_TEXT(TXT_RULES1), FF_CENTER);
-        PrintString((uint16)phd_centerx, (uint16)(WANK_RULES_YPOS + phd_winheight / 2), 5, SCRIPT_TEXT(TXT_RULES2), FF_CENTER);
+        PrintString((uint16)phd_centerx, (uint16)EXAMINE_RULES_YPOS, 5, SCRIPT_TEXT(TXT_RULES1), FF_CENTER);
+        PrintString((uint16)phd_centerx, (uint16)(EXAMINE_RULES_YPOS + phd_winheight / 2), 5, SCRIPT_TEXT(TXT_RULES2), FF_CENTER);
     } else if (invitem == INV_EXAMINE3_ITEM) {
         saved_scale = objme->scale1;
         objme->scale1 = 400;
         DrawThreeDeeObject2D((sint32)(256.0F * ((float)phd_centerx * (1.0F / 256.0F)) + inventry_xpos), (sint32)(256.0F * ((float)phd_centery * (1.0F / 120.0F)) + inventry_ypos) / 2 - 8, INV_EXAMINE3_ITEM, examine_mode, 0x8000, 0x4000, 0x4000, 96, 0);
         objme->scale1 = saved_scale;
-        PrintString((uint16)phd_centerx, (uint16)WANK_SCROL_YPOS, 8, SCRIPT_TEXT(TXT_PETEPOO), FF_CENTER);
+        PrintString((uint16)phd_centerx, (uint16)EXAMINE_SCROLL_YPOS, 8, SCRIPT_TEXT(TXT_PETEPOO), FF_CENTER);
     }
     if (go_deselect) {
         SoundEffect(SFX_MENU_SELECT, 0, SFX_ALWAYS);
@@ -1916,27 +1916,27 @@ void do_examine_mode(void)
 
 void dels_give_lara_items_cheat(void)
 {
-    sint32 piss;
+    sint32 i;
 
     if (objects[CROWBAR_ITEM].loaded)
         lara.crowbar = 1;
     if (objects[CLOCKWORK_BEETLE].loaded)
         lara.mechanical_scarab = 1;
-    for (piss = 0; piss < 12; piss++) {
-        if (objects[PUZZLE_ITEM1 + piss].loaded)
-            lara.puzzleitems[piss] = 1;
+    for (i = 0; i < 12; i++) {
+        if (objects[PUZZLE_ITEM1 + i].loaded)
+            lara.puzzleitems[i] = 1;
     }
-    for (piss = 0; piss < 12; piss++) {
-        if (objects[KEY_ITEM1 + piss].loaded)
-            lara.keyitems |= 1 << piss;
+    for (i = 0; i < 12; i++) {
+        if (objects[KEY_ITEM1 + i].loaded)
+            lara.keyitems |= 1 << i;
     }
-    for (piss = 0; piss < 4; piss++) {
-        if (objects[PICKUP_ITEM1 + piss].loaded)
-            lara.pickupitems |= 1 << piss;
+    for (i = 0; i < 4; i++) {
+        if (objects[PICKUP_ITEM1 + i].loaded)
+            lara.pickupitems |= 1 << i;
     }
-    for (piss = 0; piss < 6; piss++) {
-        if (objects[QUEST_ITEM1 + piss].loaded)
-            lara.questitems |= 1 << piss;
+    for (i = 0; i < 6; i++) {
+        if (objects[QUEST_ITEM1 + i].loaded)
+            lara.questitems |= 1 << i;
     }
     if (objects[WATERSKIN1_EMPTY].loaded)
         lara.small_water_skin = 1;

@@ -70,7 +70,7 @@ typedef struct object_info {
     uint16 save_mesh:1;
     void (*draw_routine_extra)(ITEM_INFO *item);
     uint32 explodable_meshbits;
-    uint32 padfuck;
+    uint32 pad;
 } OBJECT_INFO;
 
 enum command_types {

@@ -101,7 +101,7 @@ void GuideControl(sint16 item_number)
                         dist = 0x7FFFFFFF;
                     else
                         dist = SQUARE(z) + SQUARE(x);
-                    if (dist < bestdist && dist < 0x400000 && (abs(item->pos.y_pos - candidate->pos.y_pos) < 256 || iDistance < 0x400000 || candidate->object_number == FUCKED_UP_DOG)) {
+                    if (dist < bestdist && dist < 0x400000 && (abs(item->pos.y_pos - candidate->pos.y_pos) < 256 || iDistance < 0x400000 || candidate->object_number == DOG)) {
                         target = candidate;
                         bestdist = dist;
                     }

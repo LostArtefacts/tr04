@@ -22,7 +22,7 @@
 
 void handle_cutseq_triggering(sint32 name)
 {
-    sint32 n, fuck;
+    sint32 n, timed_out;
 
     if (!cutseq_num)
         return;
@@ -50,7 +50,7 @@ void handle_cutseq_triggering(sint32 name)
         if (cutseq_num == 11)
             lara.vehicle = NO_ITEM;
 
-        fuck = 0;
+        timed_out = 0;
         n = lara_item->current_anim_state;
 
         if (ScreenFadedOut) {
@@ -58,11 +58,11 @@ void handle_cutseq_triggering(sint32 name)
 
             if (!cutseq_busy_timeout) {
                 cutseq_busy_timeout = 0;
-                fuck = 1;
+                timed_out = 1;
             }
 
             if (cutseq_num == 27 || lara.gun_status == LG_HANDS_BUSY || (lara.gun_status == LG_NO_ARMS && !lara.flare_control_left) ||
-                n == AS_ALL4S || n == AS_CRAWL || n == AS_ALL4TURNL || n == AS_ALL4TURNR || n == AS_CRAWLBACK || fuck) {
+                n == AS_ALL4S || n == AS_CRAWL || n == AS_ALL4TURNL || n == AS_ALL4TURNR || n == AS_CRAWLBACK || timed_out) {
                 if (!(gfLevelFlags & GF_YOUNGLARA)) {
                     lara.gun_type = WEAPON_NONE;
                     lara.request_gun_type = WEAPON_NONE;
@@ -681,7 +681,7 @@ void eleventh_cutseq_init(void)
 {
     ITEM_INFO *item;
 
-    item = find_a_fucking_item(ANIMATING5);
+    item = find_an_item(ANIMATING5);
     item->flags &= ~IFL_CODEBITS;
     old_status_flags[numnailed] = item->status;
     item->status = ITEM_INVISIBLE;
@@ -760,7 +760,7 @@ void fourteen_control(void)
     ITEM_INFO *item;
 
     if (GLOBAL_cutseq_frame == 393) {
-        item = find_a_fucking_item(SARCOPHAGUS_CUT);
+        item = find_an_item(SARCOPHAGUS_CUT);
         item->flags |= IFL_TRIGGERED;
         item->mesh_bits = 3;
     }
@@ -957,7 +957,7 @@ void twentyone_end(void)
 
 void twentythree_init(void)
 {
-    horus_item_thing = find_a_fucking_item(HORUS_STATUE);
+    horus_item_thing = find_an_item(HORUS_STATUE);
 }
 
 void twentythree_control(void)
@@ -1029,7 +1029,7 @@ void twentyfive_end(void)
 {
     ITEM_INFO *item;
 
-    item = find_a_fucking_item(ANIMATING5);
+    item = find_an_item(ANIMATING5);
     item->flags |= IFL_CODEBITS;
     item->status = old_status_flags[numnailed];
     numnailed++;
@@ -1040,7 +1040,7 @@ void twentyfive_init(void)
 {
     ITEM_INFO *item;
 
-    item = find_a_fucking_item(ANIMATING5);
+    item = find_an_item(ANIMATING5);
     item->flags &= ~IFL_CODEBITS;
     old_status_flags[numnailed] = item->status;
     item->status = ITEM_INVISIBLE;
@@ -1057,7 +1057,7 @@ void twentyseven_init(void)
 {
     ITEM_INFO *item;
 
-    item = find_a_fucking_item(ANIMATING4);
+    item = find_an_item(ANIMATING4);
     item->flags &= ~IFL_CODEBITS;
     cutseq_meshbits[1] &= ~0x200;
     lara.questitems = 0;
@@ -1073,7 +1073,7 @@ void twentyseven_end(void)
 {
     ITEM_INFO *item;
 
-    item = find_a_fucking_item(ANIMATING5);
+    item = find_an_item(ANIMATING5);
     item->status = ITEM_ACTIVE;
     DelsHandyTeleportLara(18982, 18176, 15841, -16184);
     FlipMap(8);
@@ -1417,7 +1417,7 @@ void untrigger_item_in_room(sint32 room_number, sint32 object_number)
     }
 }
 
-ITEM_INFO *find_a_fucking_item(sint32 object_number)
+ITEM_INFO *find_an_item(sint32 object_number)
 {
     ITEM_INFO *item;
     sint32 i;

@@ -199,7 +199,7 @@ void RubbleFX(ITEM_INFO *item)
 {
     ITEM_INFO *eq;
 
-    eq = find_a_fucking_item(EARTHQUAKE);
+    eq = find_an_item(EARTHQUAKE);
     if (eq) {
         AddActiveItem(eq - items);
         eq->status = ITEM_ACTIVE;

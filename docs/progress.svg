@@ -664,7 +664,7 @@
 <rect width="12" height="12" x="735" y="165" class="named"><title>0x0043b730 SaveGame (44 bytes)</title></rect>
 <rect width="12" height="12" x="0" y="180" class="nonmatching"><title>0x0043b760 S_CallInventory2 (589 bytes)</title></rect>
 <rect width="12" height="12" x="15" y="180" class="named"><title>0x0043b9b0 init_new_inventry (638 bytes)</title></rect>
-<rect width="12" height="12" x="30" y="180" class="named"><title>0x0043bc30 do_debounced_joystick_poo (334 bytes)</title></rect>
+<rect width="12" height="12" x="30" y="180" class="named"><title>0x0043bc30 do_debounced_joystick (334 bytes)</title></rect>
 <rect width="12" height="12" x="45" y="180" class="nonmatching"><title>0x0043bd80 DrawThreeDeeObject2D (393 bytes)</title></rect>
 <rect width="12" height="12" x="60" y="180" class="named"><title>0x0043bf10 DrawInventoryItemMe (1252 bytes)</title></rect>
 <rect width="12" height="12" x="75" y="180" class="named"><title>0x0043c400 go_and_load_game (5 bytes)</title></rect>
@@ -709,7 +709,7 @@
 <rect width="12" height="12" x="660" y="180" class="named"><title>0x0043e720 combine_PickupItem3 (17 bytes)</title></rect>
 <rect width="12" height="12" x="675" y="180" class="named"><title>0x0043e740 combine_PickupItem4 (17 bytes)</title></rect>
 <rect width="12" height="12" x="690" y="180" class="named"><title>0x0043e760 combine_ClockWorkBeetle (8 bytes)</title></rect>
-<rect width="12" height="12" x="705" y="180" class="named"><title>0x0043e770 do_special_waterskin_combine_bullshit (181 bytes)</title></rect>
+<rect width="12" height="12" x="705" y="180" class="named"><title>0x0043e770 do_special_waterskin_combine (181 bytes)</title></rect>
 <rect width="12" height="12" x="720" y="180" class="named"><title>0x0043e830 setup_objectlist_startposition (47 bytes)</title></rect>
 <rect width="12" height="12" x="735" y="180" class="named"><title>0x0043e860 setup_objectlist_startposition2 (61 bytes)</title></rect>
 <rect width="12" height="12" x="0" y="195" class="named"><title>0x0043e8a0 use_current_item (725 bytes)</title></rect>
@@ -1179,7 +1179,7 @@
 <rect width="12" height="12" x="210" y="330" class="named"><title>0x0046d270 handle_actor_chatting (213 bytes)</title></rect>
 <rect width="12" height="12" x="225" y="330" class="named"><title>0x0046d350 trigger_item_in_room (121 bytes)</title></rect>
 <rect width="12" height="12" x="240" y="330" class="named"><title>0x0046d3d0 untrigger_item_in_room (113 bytes)</title></rect>
-<rect width="12" height="12" x="255" y="330" class="named"><title>0x0046d450 find_a_fucking_item (46 bytes)</title></rect>
+<rect width="12" height="12" x="255" y="330" class="named"><title>0x0046d450 find_an_item (46 bytes)</title></rect>
 <rect width="12" height="12" x="270" y="330" class="named"><title>0x0046d480 special2_end (44 bytes)</title></rect>
 <rect width="12" height="12" x="285" y="330" class="named"><title>0x0046d4b0 special2_init (20 bytes)</title></rect>
 <rect width="12" height="12" x="300" y="330" class="named"><title>0x0046d4d0 special3_end (50 bytes)</title></rect>
@@ -2137,7 +2137,7 @@
 <rect width="11.71" height="11.43" x="432.06" y="280.64" class="named"><title>0x0042e920 HitTarget (336 bytes)</title></rect>
 <rect width="11.71" height="11.43" x="432.06" y="295.06" class="named"><title>0x00499ac0 SW_SpanGTP (336 bytes)</title></rect>
 <rect width="11.71" height="11.39" x="432.06" y="309.49" class="named"><title>0x004328e0 LaraSwimCollision (335 bytes)</title></rect>
-<rect width="11.71" height="11.36" x="432.06" y="323.88" class="named"><title>0x0043bc30 do_debounced_joystick_poo (334 bytes)</title></rect>
+<rect width="11.71" height="11.36" x="432.06" y="323.88" class="named"><title>0x0043bc30 do_debounced_joystick (334 bytes)</title></rect>
 <rect width="11.71" height="11.36" x="432.06" y="338.24" class="named"><title>0x00459f90 ProjectRopePoints (334 bytes)</title></rect>
 <rect width="11.71" height="11.32" x="432.06" y="352.60" class="named"><title>0x0046a4d0 JeepFireGrenade (333 bytes)</title></rect>
 <rect width="11.71" height="11.29" x="432.06" y="366.92" class="named"><title>0x00422200 lara_col_dash (332 bytes)</title></rect>
@@ -2397,7 +2397,7 @@
 <rect width="8.68" height="8.36" x="511.13" y="356" class="named"><title>0x00410070 TriggerSethMissile (182 bytes)</title></rect>
 <rect width="8.68" height="8.36" x="511.13" y="367.36" class="named"><title>0x00453650 InitialiseObelisk (182 bytes)</title></rect>
 <rect width="8.68" height="8.36" x="511.13" y="378.72" class="named"><title>0x00456420 AnimateWaterfalls (182 bytes)</title></rect>
-<rect width="8.68" height="8.31" x="511.13" y="390.07" class="named"><title>0x0043e770 do_special_waterskin_combine_bullshit (181 bytes)</title></rect>
+<rect width="8.68" height="8.31" x="511.13" y="390.07" class="named"><title>0x0043e770 do_special_waterskin_combine (181 bytes)</title></rect>
 <rect width="8.68" height="8.31" x="511.13" y="401.38" class="named"><title>0x00451180 UpdateSkyLightning (181 bytes)</title></rect>
 <rect width="8.68" height="8.26" x="511.13" y="412.69" class="named"><title>0x00433c70 DetatchSpark (180 bytes)</title></rect>
 <rect width="8.68" height="8.26" x="511.13" y="423.96" class="named"><title>0x00456360 ControlTriggerTriggerer (180 bytes)</title></rect>
@@ -2919,7 +2919,7 @@
 <rect width="4.52" height="4.05" x="650.79" y="465.90" class="named"><title>0x0046c440 seventeen_end (46 bytes)</title></rect>
 <rect width="4.52" height="4.05" x="650.79" y="472.95" class="named"><title>0x0046c530 nineteen_end (46 bytes)</title></rect>
 <rect width="4.17" height="4.39" x="658.31" y="381.04" class="named"><title>0x0046c590 twenty_end (46 bytes)</title></rect>
-<rect width="4.17" height="4.39" x="665.48" y="381.04" class="named"><title>0x0046d450 find_a_fucking_item (46 bytes)</title></rect>
+<rect width="4.17" height="4.39" x="665.48" y="381.04" class="named"><title>0x0046d450 find_an_item (46 bytes)</title></rect>
 <rect width="4.08" height="4.39" x="672.65" y="381.04" class="named"><title>0x00430eb0 InitialiseLaraLoad (45 bytes)</title></rect>
 <rect width="4.08" height="4.39" x="679.74" y="381.04" class="named"><title>0x00452c70 FlashIt (45 bytes)</title></rect>
 <rect width="4.08" height="4.39" x="686.82" y="381.04" class="named"><title>0x00453340 InitialiseTwoBlockPlatform (45 bytes)</title></rect>

@@ -473,7 +473,7 @@ void ControlPlanetEffect(sint16 item_number)
             (items[((uint8 *)&item->item_flags[3])[1]].flags & IFL_CODEBITS) == IFL_CODEBITS) {
             pos.x = pos.y = pos.z = 0;
             GetJointAbsPosition(item, &pos, 0);
-            item2 = find_a_fucking_item(ANIMATING4);
+            item2 = find_an_item(ANIMATING4);
             pos2.x = pos2.y = pos2.z = 0;
             GetJointAbsPosition(item2, &pos2, 0);
             b = (GetRandomControl() & 0x1F) + 224;

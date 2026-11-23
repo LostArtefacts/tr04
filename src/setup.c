@@ -720,7 +720,7 @@ void BaddyObjects(void)
         bones[obj->bone_index + 52] |= 16;
         bones[obj->bone_index + 52] |= 8;
     }
-    obj = &objects[FUCKED_UP_DOG];
+    obj = &objects[DOG];
     if (obj->loaded) {
         obj->initialise = InitialiseDog;
         obj->control = DogControl;

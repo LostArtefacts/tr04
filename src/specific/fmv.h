@@ -9,7 +9,7 @@
 typedef struct {
     sint32 pad;
     sint32 num;
-    char padfuck[8];
+    char pad2[8];
     sint32 num2;
 } BINK_STRUCT;
 

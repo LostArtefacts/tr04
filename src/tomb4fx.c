@@ -1100,14 +1100,14 @@ void SetScreenFadeIn(sint16 speed)
 
 void Fade(void)
 {
-    sint32 oldfucker;
+    sint32 old_screen_fade;
 
-    oldfucker = ScreenFade;
+    old_screen_fade = ScreenFade;
     if (dScreenFade && dScreenFade >= ScreenFade) {
         ScreenFade += ScreenFadeSpeed;
         if (ScreenFade > dScreenFade) {
             ScreenFade = dScreenFade;
-            if (oldfucker >= dScreenFade) {
+            if (old_screen_fade >= dScreenFade) {
                 ScreenFadedOut = 1;
                 if (ScreenFadeBack) {
                     ScreenFadeBack = dScreenFade = 0;

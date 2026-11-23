@@ -107,7 +107,7 @@ void InitialiseSpotCam(sint16 Sequence)
 {
     SPOTCAM *s;
     ITEM_INFO *item;
-    sint32 next_spline_camera, cunt, i;
+    sint32 next_spline_camera, count, i;
 
     if (bTrackCamInit && Sequence == LastSequence) {
         bTrackCamInit = 0;
@@ -149,52 +149,52 @@ void InitialiseSpotCam(sint16 Sequence)
     }
     if (s->flags & 8) {
         spline_from_camera = 0;
-        cunt = 0;
-        SetSplineData_inl(cunt, first_camera);
-        cunt++;
+        count = 0;
+        SetSplineData_inl(count, first_camera);
+        count++;
         next_spline_camera = first_camera;
         for (i = 0; i < current_camera_cnt; i++) {
-            SetSplineData_inl(cunt, next_spline_camera);
-            cunt++;
+            SetSplineData_inl(count, next_spline_camera);
+            count++;
             next_spline_camera++;
         }
-        SetSplineData_inl(cunt, last_camera);
+        SetSplineData_inl(count, last_camera);
     } else if (s->flags & 1) {
         spline_from_camera = 0;
-        cunt = 0;
+        count = 0;
         next_spline_camera = current_spline_camera;
-        camera_xposition[cunt] = SpotCam[next_spline_camera].x;
-        camera_yposition[cunt] = SpotCam[next_spline_camera].y;
-        camera_zposition[cunt] = SpotCam[next_spline_camera].z;
-        camera_xtarget[cunt] = SpotCam[next_spline_camera].tx;
-        camera_ytarget[cunt] = SpotCam[next_spline_camera].ty;
-        camera_ztarget[cunt] = SpotCam[next_spline_camera].tz;
+        camera_xposition[count] = SpotCam[next_spline_camera].x;
+        camera_yposition[count] = SpotCam[next_spline_camera].y;
+        camera_zposition[count] = SpotCam[next_spline_camera].z;
+        camera_xtarget[count] = SpotCam[next_spline_camera].tx;
+        camera_ytarget[count] = SpotCam[next_spline_camera].ty;
+        camera_ztarget[count] = SpotCam[next_spline_camera].tz;
         if (SpotCam[next_spline_camera].flags & 0x10) {
-            camera_xtarget[cunt] = LaraFixedPosition.x;
-            camera_ytarget[cunt] = LaraFixedPosition.y;
-            camera_ztarget[cunt] = LaraFixedPosition.z;
+            camera_xtarget[count] = LaraFixedPosition.x;
+            camera_ytarget[count] = LaraFixedPosition.y;
+            camera_ztarget[count] = LaraFixedPosition.z;
         } else {
-            camera_xtarget[cunt] = SpotCam[next_spline_camera].tx;
-            camera_ytarget[cunt] = SpotCam[next_spline_camera].ty;
-            camera_ztarget[cunt] = SpotCam[next_spline_camera].tz;
+            camera_xtarget[count] = SpotCam[next_spline_camera].tx;
+            camera_ytarget[count] = SpotCam[next_spline_camera].ty;
+            camera_ztarget[count] = SpotCam[next_spline_camera].tz;
         }
         if (SpotCam[next_spline_camera].flags & 2) {
             item = &items[SpotCam[next_spline_camera].timer];
             if (item) {
-                camera_xtarget[cunt] = item->pos.x_pos;
-                camera_ytarget[cunt] = item->pos.y_pos;
-                camera_ztarget[cunt] = item->pos.z_pos;
+                camera_xtarget[count] = item->pos.x_pos;
+                camera_ytarget[count] = item->pos.y_pos;
+                camera_ztarget[count] = item->pos.z_pos;
             }
         }
-        camera_roll[cunt] = SpotCam[next_spline_camera].roll;
-        camera_fov[cunt] = SpotCam[next_spline_camera].fov;
-        camera_speed[cunt] = SpotCam[next_spline_camera].speed;
-        cunt++;
-        while (cunt < 4) {
+        camera_roll[count] = SpotCam[next_spline_camera].roll;
+        camera_fov[count] = SpotCam[next_spline_camera].fov;
+        camera_speed[count] = SpotCam[next_spline_camera].speed;
+        count++;
+        while (count < 4) {
             if (next_spline_camera > last_camera)
                 next_spline_camera = first_camera;
-            SetSplineData(cunt, next_spline_camera);
-            cunt++;
+            SetSplineData(count, next_spline_camera);
+            count++;
             next_spline_camera++;
         }
         current_spline_camera++;
@@ -221,12 +221,12 @@ void InitialiseSpotCam(sint16 Sequence)
         camera_roll[1] = camera_roll[0];
         camera_fov[1] = camera_fov[0];
         camera_speed[1] = camera_speed[0];
-        cunt = current_spline_camera;
-        SetSplineData(2, cunt);
-        cunt++;
-        if (cunt > last_camera)
-            cunt = first_camera;
-        SetSplineData(3, cunt);
+        count = current_spline_camera;
+        SetSplineData(2, count);
+        count++;
+        if (count > last_camera)
+            count = first_camera;
+        SetSplineData(3, count);
     }
 }
 
@@ -241,7 +241,7 @@ void CalculateSpotCams(void)
     ITEM_INFO *item;
     CAMERA_INFO backup;
     CAMERA_TYPE ctype;
-    sint32 cpx, cpy, cpz, ctx, cty, ctz, cspeed, cfov, croll, next_spline_camera, cunt;
+    sint32 cpx, cpy, cpz, ctx, cty, ctz, cspeed, cfov, croll, next_spline_camera, count;
     sint32 cs, cp, clen, tlen, cx, cy, cz, lx, ly, lz, sp, i, j;
     sint16 spline_cnt;
 
@@ -380,7 +380,7 @@ void CalculateSpotCams(void)
                     next_spline_camera = last_camera;
                 else
                     next_spline_camera = current_spline_camera - 1;
-                cunt = 1;
+                count = 1;
                 if (spline_from_camera) {
                     spline_from_camera = 0;
                     next_spline_camera = first_camera - 1;
@@ -391,26 +391,26 @@ void CalculateSpotCams(void)
                         SetFadeClip(16, 1);
                         bDisableLaraControl = 1;
                     }
-                    cunt = 0;
+                    count = 0;
                     if (SpotCam[current_spline_camera].flags & 0x80) {
                         next_spline_camera = first_camera + (SpotCam[current_spline_camera].timer & 0xF);
                         current_spline_camera = (sint16)next_spline_camera;
-                        SetSplineData_inl(cunt, next_spline_camera);
-                        cunt = 1;
+                        SetSplineData_inl(count, next_spline_camera);
+                        count = 1;
                     }
-                    SetSplineData_inl(cunt, next_spline_camera);
-                    cunt++;
+                    SetSplineData_inl(count, next_spline_camera);
+                    count++;
                 }
                 next_spline_camera++;
-                while (cunt < 4) {
+                while (count < 4) {
                     if (FirstCam->flags & 4) {
                         if (next_spline_camera > last_camera)
                             next_spline_camera = first_camera;
                     } else if (next_spline_camera > last_camera)
                         next_spline_camera = last_camera;
-                    SetSplineData_inl(cunt, next_spline_camera);
+                    SetSplineData_inl(count, next_spline_camera);
                     next_spline_camera++;
-                    cunt++;
+                    count++;
                 }
                 current_spline_camera++;
                 if (current_spline_camera > last_camera) {
