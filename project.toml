@@ -56,5 +56,5 @@ permute_types = ["sint32", "sint16", "uint32"]  # for the temporaries permute.py
 
 [remote]
 host = "desktop"  # the Windows desktop, for rpermute.py
-root = "C:/Users/mkurc/@/tr04-agent"
+root = "C:/Users/laura/@/tr04-agent"
 python = '"%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe"'
